@@ -1,0 +1,155 @@
+:root {
+  --border: #e5e7eb;
+  --muted: #6b7280;
+  --bg-light: #f9fafb;
+  --bg-hover: #f3f4f6;
+  --ok: #dcfce7;
+  --ok-text: #14532d;
+  --warn: #fef3c7;
+  --warn-text: #7c2d12;
+  --err: #fee2e2;
+  --err-text: #7f1d1d;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+  max-width: 980px;
+  margin: 40px auto;
+  padding: 0 16px;
+  background: var(--bg-light);
+  color: #111827;
+}
+
+h1 {
+  margin: 0 0 8px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0 20px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+button:hover:not([disabled]) {
+  background: var(--primary-hover);
+}
+button[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+.table-wrap {
+  max-height: 360px;
+  overflow: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 8px;
+  text-align: left;
+  font-size: 14px;
+}
+th {
+  background: var(--bg-light);
+}
+tbody tr:nth-child(even) {
+  background: #fdfdfd;
+}
+
+pre {
+  background: #0b1021;
+  color: #e6edf3;
+  padding: 12px;
+  overflow: auto;
+  border-radius: 8px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.bad {
+  background: var(--err);
+  color: var(--err-text);
+}
+.medium {
+  background: var(--warn);
+  color: var(--warn-text);
+}
+.good {
+  background: var(--ok);
+  color: var(--ok-text);
+}
+
+.alert {
+  margin: 8px 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.alert.ok {
+  background: #ecfeff;
+  color: #155e75;
+}
+.alert.err {
+  background: var(--err);
+  color: var(--err-text);
+}
+.btn-green {
+  background-color: #0e7433; 
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-green:hover {
+  background-color: #17aa4d; 
+}
+.btn-red {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.btn-red:hover {
+  background-color: #dc2626;
+}

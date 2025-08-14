@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prueba Técnica – Panel</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" type="image/x-icon" href="/ui/favicon.ico">
+    <link rel="stylesheet" href="/ui/styles.css">
+  </head>
+  <body>
+    <h1>Prueba Técnica – Panel</h1>
+    <div class="muted">Candidato: Fernando Morales · User ID: <code>G987AG</code></div>
+
+    <div class="row">
+      <button id="btnLoad"class="btn-green">Cargar 100</button>
+      <button id="btnImprove"class="btn-green">Mejorar Barridos</button>
+      <button id="btnReport">Ver Reporte</button>
+      <button id="btnList">Listar Registros</button>
+      <button id="btnPurge"class="btn-red">Eliminar todos</button>
+    </div>
+
+    <div id="alerts"></div>
+
+    <div class="card">
+      <h3>Nuevo registro</h3>
+      <div class="row" style="align-items:center; gap:12px">
+        <label>Value:
+          <input id="newValue" type="number" min="0" max="100" style="padding:6px 8px">
+        </label>
+        <label>Category:
+          <select id="newCategory" style="padding:6px 8px">
+            <option>bad</option><option>medium</option><option>good</option>
+          </select>
+        </label>
+        <button id="btnCreate">Crear</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Reporte</h3>
+      <div id="reportBox" class="muted">Sin datos aún…</div>
+    </div>
+
+    <div class="card">
+      <h3>Registros</h3>
+      <div id="countBox" class="muted">0 registros</div>
+      <div class="table-wrap">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th>ID</th><th>Valor</th><th>Categoria</th><th>Created At</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="/ui/app.js" defer></script>
+  </body>
+</html>

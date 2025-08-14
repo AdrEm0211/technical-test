@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    container_name: prueba-tecnica-app
+    ports:
+      - "8000:8000"
+    environment:
+      USER_ID: "G987AG"
+      API_BASE_URL: "https://4advance.co/testapi/get.php"
+      DB_PATH: "/app/data/app.db"
+      PYTHONPATH: "/app" 
+    volumes:
+      - ./data:/app/data   
+      - ./tests:/app/tests 
+    restart: unless-stopped
+
+  test:
+      build: .
+      container_name: prueba-tecnica-test
+      entrypoint: ["pytest", "-q"]
+      environment:
+        PYTHONPATH: "/app"
+        DB_PATH: "/tmp/test.db"
+      volumes:
+        - ./src:/app/src
+        - ./tests:/app/tests
